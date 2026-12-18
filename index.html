@@ -104,7 +104,8 @@ h1 {
     text-align: center;
 }
 
-.shelf:hover, .shelf.active {
+.shelf:hover,
+.shelf.active {
     background: var(--blue2);
     border-color: #2699f2;
 }
@@ -238,6 +239,7 @@ tr:hover td { background: #15283d; }
     margin-top: 12px;
     font-size: 13px;
     display: none;
+    line-height: 1.5;
 }
 
 .message.error {
@@ -273,6 +275,11 @@ tr:hover td { background: #15283d; }
 
 #fileInput { max-width: 100%; }
 
+#adminPassword {
+    min-width: 220px;
+    flex: 1;
+}
+
 footer {
     border-top: 1px solid var(--border);
     padding: 20px;
@@ -285,7 +292,10 @@ footer {
 @media(max-width: 750px) {
     .shelves { grid-template-columns: repeat(3, 1fr); }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .header-content { align-items: flex-start; flex-direction: column; }
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
     h1 { font-size: 22px; }
     main { padding: 22px 4%; }
 }
@@ -305,75 +315,111 @@ footer {
             <div class="brand">STELLANTIS <span>| LOGÍSTICA</span></div>
             <div class="subtitle">Sistema de consulta de estanterías</div>
         </div>
-        <div class="status" id="connectionStatus">Conectando...</div>
+
+        <div class="status" id="connectionStatus">
+            Conectando...
+        </div>
     </div>
 </header>
 
 <main>
 
     <h1>Consulta de estanterías</h1>
+
     <p class="description">
         Consultá los CIM, diseños y ubicaciones almacenadas.
     </p>
 
     <h3 class="section-title">Seleccionar estantería</h3>
 
-    <div class="shelves" id="shelves">
+    <div class="shelves">
+
         <button class="shelf" data-shelf="A">
-            <strong>A</strong><small>Estantería A</small>
+            <strong>A</strong>
+            <small>Estantería A</small>
         </button>
+
         <button class="shelf" data-shelf="B">
-            <strong>B</strong><small>Estantería B</small>
+            <strong>B</strong>
+            <small>Estantería B</small>
         </button>
+
         <button class="shelf" data-shelf="C">
-            <strong>C</strong><small>Estantería C</small>
+            <strong>C</strong>
+            <small>Estantería C</small>
         </button>
+
         <button class="shelf" data-shelf="D">
-            <strong>D</strong><small>Estantería D</small>
+            <strong>D</strong>
+            <small>Estantería D</small>
         </button>
+
         <button class="shelf" data-shelf="E">
-            <strong>E</strong><small>Estantería E</small>
+            <strong>E</strong>
+            <small>Estantería E</small>
         </button>
+
         <button class="shelf" data-shelf="F">
-            <strong>F</strong><small>Estantería F</small>
+            <strong>F</strong>
+            <small>Estantería F</small>
         </button>
+
     </div>
 
     <section class="panel">
-        <h3 class="section-title" style="margin-top:0">Buscar material</h3>
+
+        <h3 class="section-title" style="margin-top:0">
+            Buscar material
+        </h3>
 
         <div class="search-row">
-            <input id="search"
-                type="search"
-                placeholder="CIM, Desenho, Local o Código Rack...">
 
-            <button onclick="applyFilters()">Buscar</button>
-            <button class="secondary" onclick="clearFilters()">Limpiar</button>
+            <input
+                id="search"
+                type="search"
+                placeholder="CIM, Desenho, Local o Código Rack..."
+            >
+
+            <button onclick="applyFilters()">
+                Buscar
+            </button>
+
+            <button class="secondary" onclick="clearFilters()">
+                Limpiar
+            </button>
+
         </div>
 
         <div class="stats">
+
             <div class="stat">
                 <small>Registros encontrados</small>
                 <strong id="totalRecords">0</strong>
             </div>
+
             <div class="stat">
                 <small>CIM diferentes</small>
                 <strong id="totalCim">0</strong>
             </div>
+
             <div class="stat">
                 <small>Diseños diferentes</small>
                 <strong id="totalDesigns">0</strong>
             </div>
+
             <div class="stat">
                 <small>Cantidad almacenada</small>
                 <strong id="totalQuantity">0</strong>
             </div>
+
         </div>
 
         <div id="resultMessage" class="message"></div>
 
         <div class="table-wrap">
+
             <table>
+
                 <thead>
                     <tr>
                         <th>CIM</th>
@@ -387,38 +433,76 @@ footer {
                         <th>DATA ALOCAÇÃO</th>
                     </tr>
                 </thead>
+
                 <tbody id="tableBody">
-                    <tr><td colspan="9" class="empty">
-                        Conectando con la base de datos...
-                    </td></tr>
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            Conectando con la base de datos...
+                        </td>
+                    </tr>
+
                 </tbody>
+
             </table>
+
         </div>
+
     </section>
 
+    <!-- ADMINISTRACIÓN -->
+
     <section class="admin">
+
         <h3>Administración de stock</h3>
+
         <p>
-            Esta sección permite preparar la actualización del stock
-            mediante un archivo Excel. La importación compartida se
-            habilitará al configurar la función segura de Supabase.
+            Seleccioná el nuevo Excel, revisá sus registros
+            e ingresá tu contraseña para actualizar el stock.
+            La actualización reemplaza la información anterior.
         </p>
 
         <div class="admin-actions">
-            <input type="file" id="fileInput"
-                accept=".xlsx,.xls,.csv">
-            <button onclick="previewExcel()">Leer Excel</button>
-            <button class="secondary" onclick="clearExcel()">Cancelar archivo</button>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".xlsx,.xls,.csv"
+            >
+
+            <button onclick="previewExcel()">
+                Leer Excel
+            </button>
+
+            <button class="secondary" onclick="clearExcel()">
+                Cancelar archivo
+            </button>
+
         </div>
 
         <div id="excelMessage" class="message"></div>
+
         <div id="excelPreview"></div>
 
         <div class="admin-actions">
-            <button id="importButton" disabled onclick="importExcel()">
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Contraseña de administrador"
+                autocomplete="new-password"
+            >
+
+            <button
+                id="importButton"
+                disabled
+                onclick="importExcel()"
+            >
                 Actualizar stock en Supabase
             </button>
+
         </div>
+
     </section>
 
 </main>
@@ -428,13 +512,16 @@ footer {
 </footer>
 
 <script>
+
 // ============================================
 // CONFIGURACIÓN DE SUPABASE
 // ============================================
 
-const SUPABASE_URL = "https://zdoscwyvoazrtpofrabg.supabase.co";
+const SUPABASE_URL =
+    "https://zdoscwyvoazrtpofrabg.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_N7bJtip-RJo3KTMUtIotKw_UIfk9R_H";
+const SUPABASE_KEY =
+    "sb_publishable_N7bJtip-RJo3KTMUtIotKw_UIfk9R_H";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -455,15 +542,20 @@ let excelRows = [];
 // ============================================
 
 document.addEventListener("DOMContentLoaded", async () => {
+
     document.querySelectorAll(".shelf").forEach(button => {
+
         button.addEventListener("click", () => {
             selectShelf(button.dataset.shelf);
         });
+
     });
 
-    document.getElementById("search").addEventListener("input", applyFilters);
+    document.getElementById("search")
+        .addEventListener("input", applyFilters);
 
     const params = new URLSearchParams(window.location.search);
+
     const shelf = params.get("estanteria");
 
     if (shelf && /^[A-F]$/i.test(shelf)) {
@@ -471,68 +563,106 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await loadStock();
+
 });
 
 // ============================================
-// CARGAR STOCK
+// CARGAR STOCK DESDE SUPABASE
 // ============================================
 
 async function loadStock() {
+
     const status = document.getElementById("connectionStatus");
     const tbody = document.getElementById("tableBody");
 
     status.textContent = "Conectando con Supabase...";
 
     try {
-        const { data, error } = await db
-            .from("stock_estanterias")
-            .select("*")
-            .order("local", { ascending: true })
-            .limit(10000);
 
-        if (error) throw error;
+        let records = [];
+        let from = 0;
+        const pageSize = 1000;
 
-        allRecords = data || [];
+        while (true) {
 
-        status.textContent = "● Conectado a Supabase";
+            const { data, error } = await db
+                .from("stock_estanterias")
+                .select("*")
+                .order("local", { ascending: true })
+                .range(from, from + pageSize - 1);
+
+            if (error) throw error;
+
+            records = records.concat(data || []);
+
+            if (!data || data.length < pageSize) {
+                break;
+            }
+
+            from += pageSize;
+
+        }
+
+        allRecords = records;
+
+        status.textContent =
+            "● Conectado a Supabase | " +
+            records.length.toLocaleString("es-AR") +
+            " registros";
+
         status.style.color = "#23bd83";
 
         applyFilters();
 
     } catch (error) {
+
         console.error(error);
+
         status.textContent = "● Error de conexión";
         status.style.color = "#ef6464";
 
         tbody.innerHTML = `
-            <tr><td colspan="9" class="empty">
-                No se pudo consultar el stock. Verificá la conexión
-                y los permisos de Supabase.
-            </td></tr>`;
+            <tr>
+                <td colspan="9" class="empty">
+                    No se pudo consultar el stock.
+                    Verificá la conexión y los permisos de Supabase.
+                </td>
+            </tr>
+        `;
+
     }
+
 }
 
 // ============================================
-// ESTANTERÍAS
+// SELECCIONAR ESTANTERÍA
 // ============================================
 
 function selectShelf(letter, updateUrl = true) {
+
     selectedShelf = letter;
 
     document.querySelectorAll(".shelf").forEach(button => {
+
         button.classList.toggle(
             "active",
             button.dataset.shelf === letter
         );
+
     });
 
     if (updateUrl) {
+
         const url = new URL(window.location.href);
+
         url.searchParams.set("estanteria", letter);
+
         history.replaceState({}, "", url);
+
     }
 
     applyFilters();
+
 }
 
 // ============================================
@@ -540,14 +670,18 @@ function selectShelf(letter, updateUrl = true) {
 // ============================================
 
 function applyFilters() {
+
     const term = document.getElementById("search")
         .value.trim().toLowerCase();
 
     filteredRecords = allRecords.filter(row => {
-        const matchesShelf = !selectedShelf ||
+
+        const matchesShelf =
+            !selectedShelf ||
             String(row.estanteria || "").toUpperCase() === selectedShelf;
 
         const searchable = [
+
             row.cim,
             row.desenho,
             row.descricao,
@@ -555,17 +689,26 @@ function applyFilters() {
             row.codigo_rack,
             row.local,
             row.locacao_anterior
+
         ].join(" ").toLowerCase();
 
         return matchesShelf && searchable.includes(term);
+
     });
 
     renderTable();
     renderStats();
+
 }
 
+// ============================================
+// LIMPIAR FILTROS
+// ============================================
+
 function clearFilters() {
+
     document.getElementById("search").value = "";
+
     selectedShelf = "";
 
     document.querySelectorAll(".shelf").forEach(button => {
@@ -573,50 +716,81 @@ function clearFilters() {
     });
 
     const url = new URL(window.location.href);
+
     url.searchParams.delete("estanteria");
+
     history.replaceState({}, "", url);
 
     applyFilters();
+
 }
 
 // ============================================
-// TABLA
+// ESCAPAR HTML
 // ============================================
 
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
+
     })[char]);
+
 }
 
+// ============================================
+// MOSTRAR TABLA
+// ============================================
+
 function renderTable() {
+
     const tbody = document.getElementById("tableBody");
 
     if (!filteredRecords.length) {
+
         tbody.innerHTML = `
-            <tr><td colspan="9" class="empty">
-                No se encontraron materiales.
-            </td></tr>`;
+            <tr>
+                <td colspan="9" class="empty">
+                    No se encontraron materiales.
+                </td>
+            </tr>
+        `;
+
         return;
+
     }
 
     tbody.innerHTML = filteredRecords.map(row => `
+
         <tr>
+
             <td>${escapeHTML(row.cim)}</td>
+
             <td>${escapeHTML(row.desenho)}</td>
+
             <td>${escapeHTML(row.descricao)}</td>
+
             <td>${escapeHTML(row.codigo_remito)}</td>
+
             <td>${escapeHTML(row.codigo_rack)}</td>
+
             <td>${formatQuantity(row.quantidade_armazenada)}</td>
+
             <td>${escapeHTML(row.local)}</td>
+
             <td>${escapeHTML(row.locacao_anterior)}</td>
+
             <td>${escapeHTML(row.data_alocacao)}</td>
+
         </tr>
+
     `).join("");
+
 }
 
 // ============================================
@@ -624,6 +798,7 @@ function renderTable() {
 // ============================================
 
 function renderStats() {
+
     const uniqueCim = new Set(
         filteredRecords.map(x => x.cim).filter(Boolean)
     );
@@ -633,7 +808,8 @@ function renderStats() {
     );
 
     const quantity = filteredRecords.reduce(
-        (sum, row) => sum + (Number(row.quantidade_armazenada) || 0),
+        (sum, row) =>
+            sum + (Number(row.quantidade_armazenada) || 0),
         0
     );
 
@@ -648,10 +824,17 @@ function renderStats() {
 
     document.getElementById("totalQuantity").textContent =
         quantity.toLocaleString("es-AR");
+
 }
 
+// ============================================
+// FORMATO DE CANTIDADES
+// ============================================
+
 function formatQuantity(value) {
+
     return (Number(value) || 0).toLocaleString("es-AR");
+
 }
 
 // ============================================
@@ -659,72 +842,127 @@ function formatQuantity(value) {
 // ============================================
 
 function showMessage(id, message, type) {
+
     const box = document.getElementById(id);
+
     box.className = "message " + type;
+
     box.textContent = message;
+
+}
+
+// ============================================
+// NORMALIZAR ENCABEZADOS
+// ============================================
+
+function normalizeHeader(value) {
+
+    return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+}
+
+function findColumn(headers, alternatives) {
+
+    const normalized = headers.map(normalizeHeader);
+
+    for (const alternative of alternatives) {
+
+        const index = normalized.indexOf(
+            normalizeHeader(alternative)
+        );
+
+        if (index !== -1) return index;
+
+    }
+
+    return -1;
+
+}
+
+// ============================================
+// LEER TEXTO DE CELDAS
+// ============================================
+
+function cellText(value) {
+
+    if (value === null || value === undefined) return "";
+
+    return String(value).trim();
+
+}
+
+// ============================================
+// CONVERTIR CANTIDADES
+// ============================================
+
+function parseQuantity(value) {
+
+    if (typeof value === "number") return value;
+
+    let str = String(value ?? "").trim();
+
+    if (!str) return 0;
+
+    str = str.replace(/\s/g, "");
+
+    if (str.includes(",") && str.includes(".")) {
+
+        if (str.lastIndexOf(",") > str.lastIndexOf(".")) {
+
+            str = str.replace(/\./g, "").replace(",", ".");
+
+        } else {
+
+            str = str.replace(/,/g, "");
+
+        }
+
+    } else if (str.includes(",")) {
+
+        str = str.replace(",", ".");
+
+    } else if (/^-?\d{1,3}(\.\d{3})+$/.test(str)) {
+
+        str = str.replace(/\./g, "");
+
+    }
+
+    const result = Number(str);
+
+    return Number.isFinite(result) ? result : 0;
+
 }
 
 // ============================================
 // LEER EXCEL
 // ============================================
 
-function normalizeHeader(value) {
-    return String(value ?? "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-}
-
-function findColumn(headers, alternatives) {
-    const normalized = headers.map(normalizeHeader);
-
-    for (const alternative of alternatives) {
-        const index = normalized.indexOf(normalizeHeader(alternative));
-        if (index !== -1) return index;
-    }
-
-    return -1;
-}
-
-function cellText(value) {
-    if (value === null || value === undefined) return "";
-    return String(value).trim();
-}
-
-function parseQuantity(value) {
-    if (typeof value === "number") return value;
-
-    let str = String(value ?? "").trim();
-    if (!str) return 0;
-
-    str = str.replace(/\s/g, "");
-
-    if (str.includes(",") && str.includes(".")) {
-        if (str.lastIndexOf(",") > str.lastIndexOf(".")) {
-            str = str.replace(/\./g, "").replace(",", ".");
-        } else {
-            str = str.replace(/,/g, "");
-        }
-    } else if (str.includes(",")) {
-        str = str.replace(",", ".");
-    } else if (/^-?\d{1,3}(\.\d{3})+$/.test(str)) {
-        str = str.replace(/\./g, "");
-    }
-
-    const result = Number(str);
-    return Number.isFinite(result) ? result : 0;
-}
-
 async function previewExcel() {
+
     const file = document.getElementById("fileInput").files[0];
 
     if (!file) {
-        showMessage("excelMessage", "Seleccioná un archivo Excel.", "error");
+
+        showMessage(
+            "excelMessage",
+            "Seleccioná un archivo Excel.",
+            "error"
+        );
+
         return;
+
     }
 
     try {
+
+        excelRows = [];
+
+        document.getElementById("importButton").disabled = true;
+
         const buffer = await file.arrayBuffer();
 
         const workbook = XLSX.read(buffer, {
@@ -735,151 +973,398 @@ async function previewExcel() {
         const sheet = workbook.Sheets[workbook.SheetNames[0]];
 
         const matrix = XLSX.utils.sheet_to_json(sheet, {
+
             header: 1,
             defval: "",
             raw: false
+
         });
 
-        // Buscar automáticamente la fila de encabezados
+        // BUSCAR ENCABEZADOS AUTOMÁTICAMENTE
+
         let headerIndex = -1;
 
         for (let i = 0; i < Math.min(matrix.length, 100); i++) {
+
             const headers = matrix[i].map(normalizeHeader);
 
             const hasCim = headers.includes("cim");
+
             const hasLocal = headers.includes("local");
-            const hasDesign = headers.includes("desenho") ||
-                               headers.includes("diseno");
+
+            const hasDesign =
+                headers.includes("desenho") ||
+                headers.includes("diseno");
 
             if (hasCim && hasLocal && hasDesign) {
+
                 headerIndex = i;
                 break;
+
             }
+
         }
 
         if (headerIndex === -1) {
+
             throw new Error(
                 "No se encontraron los encabezados CIM, Desenho y Local."
             );
+
         }
 
         const headers = matrix[headerIndex];
 
+        // UBICACIÓN DE CADA COLUMNA
+
         const columns = {
+
             cim: findColumn(headers, ["CIM"]),
-            desenho: findColumn(headers, ["Desenho", "Diseno"]),
-            descricao: findColumn(headers, ["Descricao", "Descripcion"]),
+
+            desenho: findColumn(headers, [
+                "Desenho",
+                "Diseno"
+            ]),
+
+            descricao: findColumn(headers, [
+                "Descricao",
+                "Descripcion"
+            ]),
+
             codigo_remito: findColumn(headers, [
-                "Codigo Remito", "Codigo do Remito", "Remito"
+                "Codigo Remito",
+                "Codigo do Remito",
+                "Remito"
             ]),
+
             codigo_rack: findColumn(headers, [
-                "Codigo rack", "Codigo Rack"
+                "Codigo rack",
+                "Codigo Rack"
             ]),
+
             quantidade_armazenada: findColumn(headers, [
-                "Quantidade Armazenada", "Cantidad Almacenada"
+                "Quantidade Armazenada",
+                "Cantidad Almacenada"
             ]),
-            local: findColumn(headers, ["Local"]),
+
+            local: findColumn(headers, [
+                "Local"
+            ]),
+
             locacao_anterior: findColumn(headers, [
-                "Locacao Anterior", "Local Anterior"
+                "Locacao Anterior",
+                "Local Anterior"
             ]),
+
             data_alocacao: findColumn(headers, [
-                "Data Alocacao", "Fecha Alocacion"
+                "Data Alocacao",
+                "Fecha Alocacion"
             ])
+
         };
 
         const required = [
-            "cim", "desenho", "descricao",
-            "codigo_remito", "codigo_rack",
-            "quantidade_armazenada", "local",
-            "locacao_anterior", "data_alocacao"
+
+            "cim",
+            "desenho",
+            "descricao",
+            "codigo_remito",
+            "codigo_rack",
+            "quantidade_armazenada",
+            "local",
+            "locacao_anterior",
+            "data_alocacao"
+
         ];
 
-        const missing = required.filter(key => columns[key] === -1);
+        const missing = required.filter(
+            key => columns[key] === -1
+        );
 
         if (missing.length) {
+
             throw new Error(
                 "Faltan columnas en el Excel: " + missing.join(", ")
             );
+
         }
 
-        excelRows = matrix.slice(headerIndex + 1)
-            .filter(row => cellText(row[columns.cim]) ||
-                           cellText(row[columns.local]))
+        // PREPARAR REGISTROS
+
+        excelRows = matrix
+            .slice(headerIndex + 1)
+
+            .filter(row =>
+                cellText(row[columns.cim]) ||
+                cellText(row[columns.local])
+            )
+
             .map(row => ({
+
                 cim: cellText(row[columns.cim]),
+
                 desenho: cellText(row[columns.desenho]),
+
                 descricao: cellText(row[columns.descricao]),
+
                 codigo_remito: cellText(row[columns.codigo_remito]),
+
                 codigo_rack: cellText(row[columns.codigo_rack]),
+
                 quantidade_armazenada: parseQuantity(
                     row[columns.quantidade_armazenada]
                 ),
+
                 local: cellText(row[columns.local]),
-                locacao_anterior: cellText(row[columns.locacao_anterior]),
-                data_alocacao: cellText(row[columns.data_alocacao])
+
+                locacao_anterior: cellText(
+                    row[columns.locacao_anterior]
+                ),
+
+                data_alocacao: cellText(
+                    row[columns.data_alocacao]
+                )
+
             }))
+
             .filter(row => row.cim || row.local);
 
         if (!excelRows.length) {
-            throw new Error("El Excel no contiene registros para importar.");
+
+            throw new Error(
+                "El Excel no contiene registros para importar."
+            );
+
         }
 
-        const invalid = excelRows.filter(row =>
-            !/^[A-F]$/i.test(row.local.split(".")[1] || "")
-        );
+        // VALIDAR FORMATO DE UBICACIONES
+
+        const invalid = excelRows.filter(row => {
+
+            const parts = row.local.split(".");
+
+            return !/^EFB$/i.test(parts[0] || "") ||
+                   !/^[A-F]$/i.test(parts[1] || "");
+
+        });
 
         if (invalid.length) {
+
             throw new Error(
                 "Hay " + invalid.length +
                 " registros con Local fuera del formato esperado EFB.A-F..."
             );
+
         }
+
+        // MOSTRAR PREVISUALIZACIÓN
+
+        document.getElementById("excelPreview").innerHTML = `
+
+            <div class="panel" style="margin-top:15px">
+
+                <strong>Archivo preparado correctamente</strong>
+
+                <p>
+                    Archivo: ${escapeHTML(file.name)}<br>
+                    Registros: ${excelRows.length.toLocaleString("es-AR")}<br>
+                    Estanterías: A, B, C, D, E y F
+                </p>
+
+                <p style="color:#f3c96a">
+                    La importación reemplazará todos los registros actuales.
+                </p>
+
+            </div>
+
+        `;
 
         document.getElementById("importButton").disabled = false;
 
-        document.getElementById("excelPreview").innerHTML = `
-            <p style="color:#9aadc2;font-size:13px">
-                Archivo: <strong>${escapeHTML(file.name)}</strong><br>
-                Registros preparados: <strong>${excelRows.length}</strong><br>
-                Se encontraron las nueve columnas requeridas.
-            </p>`;
-
         showMessage(
             "excelMessage",
-            "Excel leído correctamente. Todavía falta configurar la importación segura.",
+            "Excel leído correctamente. Revisá los registros antes de actualizar.",
             "success"
         );
 
     } catch (error) {
+
         console.error(error);
+
         excelRows = [];
+
         document.getElementById("importButton").disabled = true;
-        showMessage("excelMessage", error.message, "error");
+
+        document.getElementById("excelPreview").innerHTML = "";
+
+        showMessage(
+            "excelMessage",
+            error.message,
+            "error"
+        );
+
     }
+
 }
 
 // ============================================
-// IMPORTACIÓN PROTEGIDA
-// Se habilitará al crear la Edge Function.
+// IMPORTAR STOCK A SUPABASE
 // ============================================
 
 async function importExcel() {
-    if (!excelRows.length) return;
 
-    showMessage(
-        "excelMessage",
-        "La importación todavía no está habilitada. Primero configuraremos la función segura de Supabase.",
-        "error"
+    if (!excelRows.length) {
+
+        showMessage(
+            "excelMessage",
+            "Primero seleccioná y leé un Excel.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const password = document
+        .getElementById("adminPassword")
+        .value.trim();
+
+    if (!password) {
+
+        showMessage(
+            "excelMessage",
+            "Ingresá la contraseña de administrador.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const confirmacion = confirm(
+
+        "¿Estás seguro de actualizar el stock?\n\n" +
+        "Se reemplazarán los registros actuales por los " +
+        excelRows.length +
+        " registros del nuevo Excel."
+
     );
+
+    if (!confirmacion) return;
+
+    const button = document.getElementById("importButton");
+
+    button.disabled = true;
+
+    button.textContent = "Actualizando...";
+
+    try {
+
+        const { data, error } = await db.functions.invoke(
+            "actualizar-stock",
+            {
+
+                body: {
+                    records: excelRows
+                },
+
+                headers: {
+                    "x-admin-password": password
+                }
+
+            }
+        );
+
+        if (error) {
+
+            let detail = error.message;
+
+            try {
+
+                if (error.context) {
+
+                    const response = await error.context.json();
+
+                    detail = response.error || detail;
+
+                }
+
+            } catch (_) {}
+
+            throw new Error(detail);
+
+        }
+
+        if (!data || !data.success) {
+
+            throw new Error(
+                data?.error || "No se pudo actualizar el stock."
+            );
+
+        }
+
+        showMessage(
+            "excelMessage",
+            "¡Stock actualizado correctamente! Se importaron " +
+            Number(data.imported).toLocaleString("es-AR") +
+            " registros.",
+            "success"
+        );
+
+        // LIMPIAR DATOS DEL ADMINISTRADOR
+
+        document.getElementById("adminPassword").value = "";
+
+        document.getElementById("fileInput").value = "";
+
+        document.getElementById("excelPreview").innerHTML = "";
+
+        excelRows = [];
+
+        // VOLVER A CARGAR LA BASE DE DATOS
+
+        await loadStock();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "excelMessage",
+            "Error al actualizar: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = !excelRows.length;
+
+        button.textContent = "Actualizar stock en Supabase";
+
+    }
+
 }
+
+// ============================================
+// CANCELAR EXCEL
+// ============================================
 
 function clearExcel() {
+
     document.getElementById("fileInput").value = "";
+
     document.getElementById("excelPreview").innerHTML = "";
+
     document.getElementById("excelMessage").className = "message";
+
+    document.getElementById("adminPassword").value = "";
+
     excelRows = [];
+
     document.getElementById("importButton").disabled = true;
+
 }
+
 </script>
 
 </body>
