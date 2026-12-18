@@ -65,6 +65,12 @@ header {
     font-size: 12px;
 }
 
+.last-update {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
 main {
     max-width: 1450px;
     margin: auto;
@@ -314,6 +320,7 @@ footer {
         <div>
             <div class="brand">STELLANTIS <span>| LOGÍSTICA</span></div>
             <div class="subtitle">Sistema de consulta de estanterías</div>
+            <div class="last-update" id="lastUpdate">Última carga: consultando...</div>
         </div>
 
         <div class="status" id="connectionStatus">
@@ -604,6 +611,30 @@ async function loadStock() {
         }
 
         allRecords = records;
+
+        // Mostrar la fecha y hora de la última importación del Excel
+        const latestUpdate = records
+            .map(row => row.fecha_actualizacion)
+            .filter(Boolean)
+            .sort((a, b) => new Date(b) - new Date(a))[0];
+
+        const lastUpdateElement = document.getElementById("lastUpdate");
+
+        if (latestUpdate) {
+            lastUpdateElement.textContent =
+                "Última carga del Excel: " +
+                new Date(latestUpdate).toLocaleString("es-AR", {
+                    timeZone: "America/Argentina/Buenos_Aires",
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                });
+        } else {
+            lastUpdateElement.textContent = "Última carga del Excel: sin datos";
+        }
 
         status.textContent =
             "● Conectado a Supabase | " +
